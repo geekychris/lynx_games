@@ -1,0 +1,23 @@
+# bullion_dash: title -> start -> a little play. Replay: ./lynx walkthrough bullion_dash   (GIF + shots: --images)
+# Checkpoint hashes are recorded with ./lynx walkthrough bullion_dash --images --record (needs the emulator).
+caption "The title screen."
+until "bd: title" max=900
+wait 30
+checkpoint title md5=e1c8ec375394a4fcc480d9ffa58e9bae
+shot images/walkthrough/01-title.png
+
+caption "Press A to start: level 1 with the first gold to collect."
+press A
+until "bd: game started at level 1" max=600
+wait 60
+checkpoint started md5=6065f1e8520c89eb02980d6899545c3c
+shot images/walkthrough/02-start.png
+
+caption "Hold RIGHT on the d-pad for a moment."
+hold RIGHT
+wait 45
+release ALL
+checkpoint played md5=02128d64d7117edc280b83eba7d3b3d7
+shot images/walkthrough/03-play.png
+expect "bd: game started at level 1"
+caption off

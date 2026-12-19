@@ -1,0 +1,23 @@
+# boing_twist: title -> start -> a little play. Replay: ./lynx walkthrough boing_twist   (GIF + shots: --images)
+# Checkpoint hashes are recorded with ./lynx walkthrough boing_twist --images --record (needs the emulator).
+caption "The title screen."
+until "bt: screen=TITLE" max=900
+wait 30
+checkpoint title md5=83cb05493a06898d0dba26ee3ea20765
+shot images/walkthrough/01-title.png
+
+caption "Press A to start: the level-select screen."
+press A
+until "bt: screen=SELECT" max=600
+wait 60
+checkpoint started md5=131be62ae37b770c2a8beea1dcb84ba1
+shot images/walkthrough/02-start.png
+
+caption "Hold RIGHT on the d-pad for a moment."
+hold RIGHT
+wait 45
+release ALL
+checkpoint played md5=782fe81b1d78998ed8e9107f959c639d
+shot images/walkthrough/03-play.png
+expect "bt: screen=SELECT"
+caption off

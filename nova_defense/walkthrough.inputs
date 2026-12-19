@@ -1,0 +1,23 @@
+# nova_defense: title -> start -> a little play. Replay: ./lynx walkthrough nova_defense   (GIF + shots: --images)
+# Checkpoint hashes are recorded with ./lynx walkthrough nova_defense --images --record (needs the emulator).
+caption "The title screen."
+until "nd: title" max=900
+wait 30
+checkpoint title md5=32d15d40c654054e4290706f6a8f0ad6
+shot images/walkthrough/01-title.png
+
+caption "Press A to start: the first wave."
+press A
+until "nd: wave=1" max=600
+wait 60
+checkpoint started md5=ea936bc807e47e2812218c99771d68b2
+shot images/walkthrough/02-start.png
+
+caption "Hold RIGHT on the d-pad for a moment."
+hold RIGHT
+wait 45
+release ALL
+checkpoint played md5=e67cdde4ff86ccf5fb8c9ea8f17bf4d5
+shot images/walkthrough/03-play.png
+expect "nd: wave=1"
+caption off

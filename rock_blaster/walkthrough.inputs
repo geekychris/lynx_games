@@ -1,0 +1,23 @@
+# rock_blaster: title -> start -> a little play. Replay: ./lynx walkthrough rock_blaster   (GIF + shots: --images)
+# Checkpoint hashes are recorded with ./lynx walkthrough rock_blaster --images --record (needs the emulator).
+caption "The title screen."
+until "rb: title" max=900
+wait 30
+checkpoint title md5=d5fd17bc14794ba510a4c177b506e90f
+shot images/walkthrough/01-title.png
+
+caption "Press A to start: the first field of rocks."
+press A
+until "rb: state=playing" max=600
+wait 60
+checkpoint started md5=d53494b7e339be8a5c19872370717ee6
+shot images/walkthrough/02-start.png
+
+caption "Hold RIGHT on the d-pad for a moment."
+hold RIGHT
+wait 45
+release ALL
+checkpoint played md5=d842baf96e37b296a742d04fec208fa0
+shot images/walkthrough/03-play.png
+expect "rb: state=playing"
+caption off

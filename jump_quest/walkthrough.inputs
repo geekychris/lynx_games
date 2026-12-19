@@ -1,0 +1,23 @@
+# jump_quest: title -> start -> a little play. Replay: ./lynx walkthrough jump_quest   (GIF + shots: --images)
+# Checkpoint hashes are recorded with ./lynx walkthrough jump_quest --images --record (needs the emulator).
+caption "The title screen."
+until "jq: title" max=900
+wait 30
+checkpoint title md5=ba55622c83dcab71acac007d2f760ca9
+shot images/walkthrough/01-title.png
+
+caption "Press A to start: level 1 with the first character."
+press A
+until "jq: start char=0" max=600
+wait 60
+checkpoint started md5=2ca0b1c0492b375e18571d8d55a0375e
+shot images/walkthrough/02-start.png
+
+caption "Hold RIGHT on the d-pad for a moment."
+hold RIGHT
+wait 45
+release ALL
+checkpoint played md5=09e4da0a9f9d032c9201509ec6d0f1c7
+shot images/walkthrough/03-play.png
+expect "jq: start char=0"
+caption off

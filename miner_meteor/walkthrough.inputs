@@ -1,0 +1,23 @@
+# miner_meteor: title -> start -> a little play. Replay: ./lynx walkthrough miner_meteor   (GIF + shots: --images)
+# Checkpoint hashes are recorded with ./lynx walkthrough miner_meteor --images --record (needs the emulator).
+caption "The title screen."
+until "mm: title" max=900
+wait 30
+checkpoint title md5=4d230545d6940a4d7eacb4418d40c358
+shot images/walkthrough/01-title.png
+
+caption "Press A to start: level 1 with the keys to collect."
+press A
+until "mm: start" max=600
+wait 60
+checkpoint started md5=3674e9955e3c520ed227f0b0398b6c34
+shot images/walkthrough/02-start.png
+
+caption "Hold RIGHT on the d-pad for a moment."
+hold RIGHT
+wait 45
+release ALL
+checkpoint played md5=4611ee16f1fef610a116520c105d0d91
+shot images/walkthrough/03-play.png
+expect "mm: start"
+caption off
