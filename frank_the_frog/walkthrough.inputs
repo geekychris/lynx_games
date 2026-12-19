@@ -1,0 +1,23 @@
+# frank_the_frog: title -> start -> a little play. Replay: ./lynx walkthrough frank_the_frog   (GIF + shots: --images)
+# Checkpoint hashes are recorded with ./lynx walkthrough frank_the_frog --images --record (needs the emulator).
+caption "The title screen."
+until "frank: title" max=900
+wait 30
+checkpoint title md5=d065366e2e0dc356ced70b9c8f8bdfa0
+shot images/walkthrough/01-title.png
+
+caption "Press A to start: the road with Frank at the bottom."
+press A
+until "frank: state=playing" max=600
+wait 60
+checkpoint started md5=8e3ee2f760da5dffc776ab412af850a8
+shot images/walkthrough/02-start.png
+
+caption "Hold RIGHT on the d-pad for a moment."
+hold RIGHT
+wait 45
+release ALL
+checkpoint played md5=ad153c76f755b0af8ace94d973dc044e
+shot images/walkthrough/03-play.png
+expect "frank: state=playing"
+caption off

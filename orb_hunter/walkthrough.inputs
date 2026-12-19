@@ -1,0 +1,23 @@
+# orb_hunter: title -> start -> a little play. Replay: ./lynx walkthrough orb_hunter   (GIF + shots: --images)
+# Checkpoint hashes are recorded with ./lynx walkthrough orb_hunter --images --record (needs the emulator).
+caption "The title screen."
+until "oh: title" max=900
+wait 30
+checkpoint title md5=6752d14dd25c50471abc516da486d8ac
+shot images/walkthrough/01-title.png
+
+caption "Press A to start: the first room."
+press A
+until "oh: start room" max=600
+wait 60
+checkpoint started md5=0639184824fc701c36a5efcbdf93585e
+shot images/walkthrough/02-start.png
+
+caption "Hold RIGHT on the d-pad for a moment."
+hold RIGHT
+wait 45
+release ALL
+checkpoint played md5=49801151a3386b42653984d70c0c777b
+shot images/walkthrough/03-play.png
+expect "oh: start room"
+caption off

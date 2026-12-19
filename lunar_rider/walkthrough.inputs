@@ -1,0 +1,23 @@
+# lunar_rider: title -> start -> a little play. Replay: ./lynx walkthrough lunar_rider   (GIF + shots: --images)
+# Checkpoint hashes are recorded with ./lynx walkthrough lunar_rider --images --record (needs the emulator).
+caption "The title screen."
+until "lr: title" max=900
+wait 120
+checkpoint title md5=f6674d80ab7408099536d2a803632980
+shot images/walkthrough/01-title.png
+
+caption "Press A to start: the lunar surface scrolling past."
+press A
+until "lr: state=playing" max=600
+wait 60
+checkpoint started md5=0fad2f06ab0013f44607f1c8c7ffa1aa
+shot images/walkthrough/02-start.png
+
+caption "Hold RIGHT on the d-pad for a moment."
+hold RIGHT
+wait 45
+release ALL
+checkpoint played md5=a0e637daa4cd0e679eb66288f617d1d2
+shot images/walkthrough/03-play.png
+expect "lr: state=playing"
+caption off

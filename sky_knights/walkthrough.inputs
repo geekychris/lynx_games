@@ -1,0 +1,23 @@
+# sky_knights: title -> start -> a little play. Replay: ./lynx walkthrough sky_knights   (GIF + shots: --images)
+# Checkpoint hashes are recorded with ./lynx walkthrough sky_knights --images --record (needs the emulator).
+caption "The title screen."
+until "sk: title" max=900
+wait 120
+checkpoint title md5=331c39b42243740c6830e4d7972acd0a
+shot images/walkthrough/01-title.png
+
+caption "Press A to start: the first wave of enemies."
+press A
+until "sk: start players" max=600
+wait 60
+checkpoint started md5=d925a94568f6981233858a81a87fc128
+shot images/walkthrough/02-start.png
+
+caption "Hold RIGHT on the d-pad for a moment."
+hold RIGHT
+wait 45
+release ALL
+checkpoint played md5=0da38fdc7d3ff60122a6723e5d6bd350
+shot images/walkthrough/03-play.png
+expect "sk: start players"
+caption off
